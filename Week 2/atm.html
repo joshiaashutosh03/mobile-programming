@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Machine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="atm-container">
+        <h1>ATM Machine</h1>
+
+        <div class="balance-box">
+            <h2>Current Balance</h2>
+            <p id="balance">Rs. 10000</p>
+        </div>
+
+        <div class="input-box">
+            <input type="number" id="amount" placeholder="Enter Amount">
+        </div>
+
+        <div class="button-group">
+            <button onclick="checkBalance()">Check Balance</button>
+            <button onclick="withdrawMoney()">Withdraw</button>
+            <button onclick="depositMoney()">Deposit</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,71 +1,59 @@
-function calculate() {
-      const s1 = Number(document.getElementById("s1").value);
-      const s2 = Number(document.getElementById("s2").value);
-      const s3 = Number(document.getElementById("s3").value);
-      const s4 = Number(document.getElementById("s4").value);
-      const s5 = Number(document.getElementById("s5").value);
-      const s6 = Number(document.getElementById("s6").value);
-      const s7 = Number(document.getElementById("s7").value);
-      const s8 = Number(document.getElementById("s8").value);
+let balance = 10000;
+const pin = "1234";
 
-      const total = s1 + s2 + s3 + s4 + s5 + s6 + s7 + s8;
+function updateBalance() {
+    document.getElementById("balance").innerText = "Rs. " + balance;
+}
 
-      const result = document.getElementById("result");
+function checkBalance() {
+    alert("Your current balance is Rs. " + balance);
+}
 
-      if (total < 400) {
-        result.textContent = "Total: " + total + " → Fail";
-        result.style.color = "red";
-      } else if (total < 500) {
-        result.textContent = "Total: " + total + " → Third Division";
-        result.style.color = "black";
-      } else if (total < 600) {
-        result.textContent = "Total: " + total + " → Second Division";
-        result.style.color = "black";
-      } else if (total < 700) {
-        result.textContent = "Total: " + total + " → First Division";
-        result.style.color = "black";
-      } else {
-        result.textContent = "Total: " + total + " → Distinction";
-        result.style.color = "green";
-      }
-    }
-  
-function calculate() {
+function withdrawMoney() {
 
-    let total =
-        Number(document.getElementById("s1").value) +
-        Number(document.getElementById("s2").value) +
-        Number(document.getElementById("s3").value) +
-        Number(document.getElementById("s4").value) +
-        Number(document.getElementById("s5").value) +
-        Number(document.getElementById("s6").value) +
-        Number(document.getElementById("s7").value) +
-        Number(document.getElementById("s8").value);
+    let enteredPin = prompt("Enter Transaction PIN:");
 
-    let result = document.getElementById("result");
-
-    if (total > 700) {
-        result.innerHTML = "Total Marks = " + total + "<br>Distinction";
-        result.style.color = "green";
+    if (enteredPin !== pin) {
+        alert("Incorrect PIN!");
+        return;
     }
 
-    else if (total > 600) {
-        result.innerHTML = "Total Marks = " + total + "<br>First Division";
-        result.style.color = "black";
+    let amount = parseFloat(document.getElementById("amount").value);
+
+    if (isNaN(amount) || amount <= 0) {
+        alert("Please enter a valid amount.");
+        return;
     }
 
-    else if (total >= 500) {
-        result.innerHTML = "Total Marks = " + total + "<br>Second Division";
-        result.style.color = "black";
+    if (amount > balance) {
+        alert("Insufficient balance.");
+        return;
     }
 
-    else if (total >= 400) {
-        result.innerHTML = "Total Marks = " + total + "<br>Third Division";
-        result.style.color = "black";
+    balance -= amount;
+    updateBalance();
+
+    alert("Withdrawal Successful!\nWithdrawn Amount: Rs. " + amount);
+}
+
+function depositMoney() {
+
+    let enteredPin = prompt("Enter Transaction PIN:");
+
+    if (enteredPin !== pin) {
+        alert("Incorrect PIN!");
+        return;
     }
 
-    else {
-        result.innerHTML = "Total Marks = " + total + "<br>Fail";
-        result.style.color = "red";
+    let amount = parseFloat(document.getElementById("amount").value);
+
+    if (isNaN(amount) || amount <= 0) {
+        alert("Please enter a valid amount.");
+        return;
     }
+
+    balance += amount;
+    updateBalance();
+
+    alert("Deposit Successful!\nDeposited Amount: Rs. " + amount);
 }
