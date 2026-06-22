@@ -32,12 +32,31 @@ export default function App() {
       {renderScreen()}
 
       <View style={styles.bottomNav}>
-        <NavItem icon="home" label="Home" screen="Home" current={screen} setScreen={setScreen} />
-        <NavItem icon="barbell" label="Workout" screen="Workout" current={screen} setScreen={setScreen} />
-        <NavItem icon="restaurant" label="Diet" screen="Diet" current={screen} setScreen={setScreen} />
-        <NavItem icon="stats-chart" label="Progress" screen="Progress" current={screen} setScreen={setScreen} />
-        <NavItem icon="person" label="Profile" screen="Profile" current={screen} setScreen={setScreen} />
-      </View>
+  <TouchableOpacity style={styles.navItem}>
+    <Text style={styles.navIcon}>🏠</Text>
+    <Text style={styles.navText}>Home</Text>
+  </TouchableOpacity>
+
+  <TouchableOpacity style={styles.navItem}>
+    <Text style={styles.navIcon}>🏋️</Text>
+    <Text style={styles.navText}>Workout</Text>
+  </TouchableOpacity>
+
+  <TouchableOpacity style={styles.navItem}>
+    <Text style={styles.navIcon}>🥗</Text>
+    <Text style={styles.navText}>Diet</Text>
+  </TouchableOpacity>
+
+  <TouchableOpacity style={styles.navItem}>
+    <Text style={styles.navIcon}>📈</Text>
+    <Text style={styles.navText}>Progress</Text>
+  </TouchableOpacity>
+
+  <TouchableOpacity style={styles.navItem}>
+    <Text style={styles.navIcon}>👤</Text>
+    <Text style={styles.navText}>Profile</Text>
+  </TouchableOpacity>
+</View>
     </SafeAreaView>
   );
 }
@@ -384,6 +403,10 @@ const styles = StyleSheet.create({
   navItem: {
     alignItems: 'center',
   },
+  navIcon: {
+  fontSize: 24,
+  marginBottom: 2,
+},
   navText: {
     color: '#94A3B8',
     fontSize: 12,
